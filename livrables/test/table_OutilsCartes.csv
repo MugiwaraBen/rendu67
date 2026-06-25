@@ -1,0 +1,25 @@
+﻿
+
+;CLASS OUTILSCARTE
+;pioche;;;;;;;;;;main;;;;;;;;;;flip7;;;;;;calcule score
+
+;  ENTRÉE;pioche ==null;  ✕;;;; ;;;;  ENTRÉE;main==null;✕;;;;;;;;  ENTRÉE;main.carteNum .size() == 7;✕;;;;  ENTRÉE;main ==null;✕;;;
+;;pioche.size () ==94;-;✕;-;;;;;;;main.size;;✕;;;;;;;;main.carteNum.size() !=7;;✕;;;;carteBonusMutiple 2;;;✕;
+;;79 CarteNum (liste) ;-;✕;-;;;;;;;carteBonusMultiple > 1;;;✕;;;;;;;value .distinct().size == 7;;;✕;;;mainException;✕;;;
+;;"pioche.size () ==[int.min; 94[";-;;✕;;;;;;;carteBonusMultiple > 5(ou doublons de valeur);;;;x;;;;;   SORTIE;True;✕;;✕;;   SORTIE;Score multiplié par 2;;;✕;
+;;"pioche.size () ==]94 ; int.max]";;;;✕;;;;;;;;;;;;;;;;;;;;;;Bonus de +15 appliqué;;✕;;
+;;CarteBonusPlus == 5;;✕;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;CarteBonusMultiplie ==1;-;✕;;;;;;;;carteStop > 1;;;;;;x;;;;False ;;✕;;;;score(carteNum + carteBonnus);;;;✕
+;;Carte2ndeChance == 3;;✕;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;Carte3aLaSuite==3;-;✕;;;;;;;;Carte3aLaSuite > 3;;;;;;;✕;;;;;;;;;;;;;
+;;CarteStop == 3;-;✕;;;;;;;   SORTIE;MainValide;;x;;;;;;;;;;;;;;;;;;
+;;79 CarteNum(si une carte abs/num incorrect) ;-;;;;✕;;;;;;;;;;;;;;;;;;;;;;;;;
+;;15 cartes ( CarteBonusMultiplie ==1 ,CarteBonusPlus == 5, Carte2ndeChance ==3,Carte3aLaSuite==3, CarteStop == 3);-;;;;;✕;;;;MainInvalideException;✕;;x;x;x;x;x;;;;;;;;;;;;;
+;   SORTIE;PiocheValide;;✕;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;PiocheInvalideException;✕;;x;✕;✕;✕;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;

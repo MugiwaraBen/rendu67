@@ -1,0 +1,93 @@
+@startuml
+
+class Party {
+    round()
+}
+
+class Player {
+    setScore()
+    addScore()
+    setSecondChance()
+    addSecondChance()
+}
+
+abstract class Heap {
+
+    add()
+    remove()
+    removeAll()
+    isEmpty()
+    get()
+}
+
+class Stack {
+    refill()
+}
+
+class Discard {}
+
+class PlayerHeap {
+    checkNumDouble() 
+}
+
+
+
+class Image {
+    - path : String
+}
+
+
+abstract class Card {
+    apply()
+}
+
+class CardNumber {
+    apply()
+}
+
+
+abstract class CardEffect {
+    apply()
+}
+
+class CardStop {
+    apply()
+}
+class CardSecondChance {
+    apply()
+}
+class CardTripleCards {
+    apply()
+}
+class CardDouble {
+    apply()
+}
+
+
+
+Stack --|> Heap
+Discard --|> Heap
+PlayerHeap --|> Heap
+
+
+CardNumber -left-|> Card
+
+CardEffect -up-|> Card
+CardSecondChance -up-|> CardEffect
+CardStop -up-|> CardEffect
+CardTripleCards -up-|> CardEffect
+CardDouble -up-|> CardEffect
+
+
+Heap -down->  Card
+Card .left.> Image 
+
+
+Party --> Stack 
+Party --> Discard 
+Party --> Player 
+
+Player --> PlayerHeap
+
+
+@enduml

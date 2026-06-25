@@ -1,0 +1,5 @@
+﻿Catégorie / Méthode;Critères / Conditions;1
+estCarteBonusMultiplie();<<type>> == estCarteBonusMultiplie;X
+equals;<<type>> == Carte;X
+Sortie attendue : estCarteBonusMultiplie();Retourne True;X
+Sortie attendue : equals(other);Retourne True / False (selon attributs);X

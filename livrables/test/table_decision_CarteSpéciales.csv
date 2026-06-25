@@ -1,0 +1,38 @@
+﻿Carte2NDCHANCE;;;;;;;;;;;;;;CarteStop;;
+;;;;;;;;;R1;R2;;;;;;;;;;;;;R1;R2
+Entrées;;;;this.type == Carte2ndChance;;;;;X;;;;;Entrées;;;;this.type == CarteStop;;;;;X;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;this.type!=Carte2ndChance;;;;;;X;;;;;;;;this.type != CarteStop;;;;;;X
+;;;;;;;;;;;;;;;;;;;;;;;;
+Sorties;;;;True;;;;;X;;;;;Sorties;;;;True;;;;;X;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;False;;;;;;X;;;;;;;;False;;;;;;X
+;;;;;;;;;;;;;;;;;;;;;;;;
+Equals (Commun aux trois 3 cartes) ;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;R1;R2;R3;;;;;;;;;;;;;
+Entrées;;;;other==null;;;;;X;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;other (de même instance que this);;;;;;X;;;;Carte3alaSuite;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;R1;R2
+;;;;other.type==this.type ;;;;;;;X;;;Entrées;;;;this.type == Carte3alasuite;;;;;X;
+;;;;;;;;;;;;;;;;;;;;;;;;
+Sorties ;;;;True;;;;;;X;X;;;;;;;this.type != Carte3alasuite;;;;;;X
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;Sorties;;;;True;;;;;X;
+;;;;False;;;;;X;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;False;;;;;;X
+;;;;;;;;;;;;;;;;;;;;;;;;
+ToString(Commun aux 3 cartes );;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;R1;R2;R3;;;;;;;;;;;;;
+Entrées;;;;this est Carte2ndChance;;;;;X;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;this est CarteStop ;;;;;;X;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;this est Carte3alasuite;;;;;;;X;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+Sorties;;;;"Retourne ""Carte2ndChance""";;;;;X;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;"Retourne ""CarteStop""";;;;;;X;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;"Retourne""Carte3alasuite""";;;;;;;X;;;;;;;;;;;;;
+;;;;;;;;;;;

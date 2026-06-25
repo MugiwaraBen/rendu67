@@ -1,0 +1,119 @@
+@startuml
+
+class Party {
+    - nbPlayer : Int
+    - endScore : Int
+
+    +<<create>> Party(NBPlayer : Int, endScore : Int = 200)
+    + round()
+    + hasAPlayerFinished() : Player?
+}
+
+class Player {
+    - name : String {readOnly} 
+    - score : int {readOnly}
+    - secondChance : Int {readOnly}
+    
+
+    +<<create>> Player(name : String)
+    + setScore(value : Int)
+    + addScore(value : int)
+    + setSecondChance(value : Int)
+    + addSecondChance(value : Int = 1)
+}
+
+abstract class Heap {
+    +<<create>> Heap()
+    + add(card : Card)
+    + remove(index : Int = -1) : Card
+    + remove(card : Card) : Card
+    + removeAll() : Boolean
+    + isEmpty() : Boolean
+    + get() : Array<Card>
+}
+
+class Stack {
+    +<<create>> Stack()
+    + refill(Array<Card>) : Boolean
+}
+
+class Discard {
+    +<<create>> Discard()
+}
+
+class PlayerHeap {
+    +<<create>> PlayerHeap()
+    + checkNumDouble() : boolean
+}
+
+
+
+class Image {
+    - path : String
+    +<<create>> Image(path : String)
+}
+
+
+abstract class Card {
+    +<<create>> Card(img : Image)
+    - img : Image
+    + apply(player : Player)
+}
+
+class CardNumber {
+    +<<create>> CardNumber(img : Image, value : Int)
+    - value : int
+    + apply(player : Player)
+}
+
+
+abstract class CardEffect {
+    +<<create>> CardEffect(img : Image)
+    + apply(player : Player)
+}
+
+class CardStop {
+    +<<create>> CardStop(img : Image)
+    + apply(player : Player)
+}
+class CardSecondChance {
+    +<<create>> CardSecondChance(img : Image)
+    + apply(player : Player)
+}
+class CardTripleCards {
+    +<<create>> CardTripleCards(img : Image)
+    + apply(player : Player)
+}
+class CardDouble {
+    +<<create>> CardDouble(img : Image)
+    + apply(player : Player)
+}
+
+
+
+Stack --|> Heap
+Discard --|> Heap
+PlayerHeap --|> Heap
+
+
+CardNumber -left-|> Card
+
+CardEffect -up-|> Card
+CardSecondChance -up-|> CardEffect
+CardStop -up-|> CardEffect
+CardTripleCards -up-|> CardEffect
+CardDouble -up-|> CardEffect
+
+
+Heap "1" -down-> " -cards 0..*" Card :  Contient
+Card .left.> Image : <<uses>>
+
+
+Party "1" --> " -stack 1" Stack :  Pioche de
+Party "1" --> " -discard 1" Discard :  Défausse dans
+Party "1" --> " -players 1..*" Player :  Fait jouer
+
+Player "1" --> " -playerHeap 1" PlayerHeap : " Détient"
+
+
+@enduml

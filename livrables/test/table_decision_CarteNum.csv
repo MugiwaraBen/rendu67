@@ -1,0 +1,27 @@
+﻿CLASS CARTENUM;;
+;;;;;;;R1;R2;R3
+ENTRÉES;;;{0..12};;;;X;;
+;;;;;;;;;
+;;;[INT.MIN.VALEUR,0[;;;;;X;
+;;;;;;;;;
+;;;]12, INT.MAX.VALEUR[;;;;;;X
+;;;;;;;;;
+SORTIES ;;;CARTE CRÉE ;;;;X;;
+;;;;;;;;;
+;;;IllegalArgumentException;;;;;X;X
+;;;;;;;;;
+
+EQUALS;;;;;;;;;
+;;;;;;;R1;R2;R3;R4
+ENTRÉES;;;OTHER == NULL ;;;;X;;;
+;;;;;;;;;;
+;;;OTHER != CARTENUM;;;;;X;;
+;;;;;;;;;;
+;;;THIS == OTHER;;;;;;X;
+;;;;;;;;;;
+;;;THIS != OTHER;;;;;;;X
+;;;;;;;;;;
+SORTIES;;;TRUE;;;;;;X;
+;;;;;;;;;;
+;;;FALSE;;;;X;X;;X
+;;;;;;;;;;

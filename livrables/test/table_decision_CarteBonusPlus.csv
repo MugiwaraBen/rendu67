@@ -1,0 +1,11 @@
+﻿Catégorie;Critères / Conditions;R1;R2;R3;R4;5
+Entrées;Valeur : [Int.MIN, 2[;X;;;;
+;Valeur : [2, 4, 6, 8, 10];;X;X;;
+;Valeur : [3, 5, 7, 9];;;;X;
+;Valeur : ]10, +∞[;;;;;X
+Sorties (Méthodes);estCarteBonusPlus() : <<type>> == estCarteBonusPlus();;X;;;
+;estCarteBonusPlus() : <<type>> != estCarteBonusPlus();;;X;;
+;equals : <<type>> == Carte;;X;X;;
+;tostring : <<type>>;;X;X;;
+Sortie attendue;L'objet est instancié avec succès;;X;X;;
+;Le constructeur lève CarteInvalideException;X;;;X;X
